@@ -1,0 +1,53 @@
+.sidebar-saving {
+    width: 15%;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-name-saving {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+    flex: 0 0 20%;
+}
+
+.sidebar-saving nav {
+    flex: 0 0 80%;
+}
+
+.sidebar-saving p {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-links-top {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.nav-links-bottom {
+    margin-top: auto;
+}
+
+.sidebar-saving a {
+    display: flex;
+    text-decoration: none;
+    color: rgb(65, 65, 65);
+    font-size: 15px;    
+    gap: 7px;
+}
+
+.sidebar-saving nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 20px;
+}

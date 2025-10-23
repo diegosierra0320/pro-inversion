@@ -1,5 +1,8 @@
 .auth-layout {
   display: flex;
+  height: calc(100vh - 80px);
+  justify-content: center;
+  align-items: center;
 }
 
 .auth-content {
@@ -12,5 +15,6 @@
 }
 
 .auth-content h1 {
+    margin-top: 0%;
     margin-bottom: 0%;
 }

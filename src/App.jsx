@@ -1,12 +1,14 @@
 import './App.css'
-import Register from './pages/auth/Register'
+import PublicRoutes from './routes/PublicRoutes'
+import PrivateRoutes from './routes/PrivateRoutes'
 
 function App() {
 
   return (
-    <>
-      <Register />
-    </>
+    <div>
+      <PublicRoutes />
+      <PrivateRoutes />
+    </div>
   )
 }
 

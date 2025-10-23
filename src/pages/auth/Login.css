@@ -1,0 +1,50 @@
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.form-vertical-login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group-login {
+  display: flex;
+  flex-direction: column;
+  width: 350px;
+}
+
+.form-group-login input {
+    flex: 1;
+    min-width: 200px;
+    min-height: 35px;
+    padding-left: 13px;
+    border-radius: 8px;
+    background-color: #f6f7f8;
+    border: 1px solid #ccc;
+}
+
+.form-vertical-login {
+  font-size: 14px;
+  text-align: left;
+  margin: 30px 0 30px 0;
+}
+
+.form-vertical-login a {
+  text-decoration: none;
+  color: #13a4ec;
+  margin: 20px 0 20px 0;
+}
+
+.register-link {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.register-link a {
+  text-decoration: none;
+  color: #13a4ec;
+}

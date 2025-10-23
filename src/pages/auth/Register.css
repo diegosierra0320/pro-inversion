@@ -66,3 +66,13 @@ button:focus-visible {
   max-width: 350px;
   margin-top: 10px;
 }
+
+.login-link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.login-link a {
+  color: #13a4ec;
+  text-decoration: none;
+}

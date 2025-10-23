@@ -1,14 +1,17 @@
 import AuthLayout from "../../layouts/AuthLayout";
 import './Register.css';
 import userService from "../../services/UserServices";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { BeatLoader } from "react-spinners";
+import { useNavigate } from "react-router-dom";
 
 const Register = () => {
 
     const [response, setResponse] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [registerSuccess, setRegisterSuccess] = useState(false);
+    const navigate = useNavigate();
     const { register, handleSubmit, formState: {errors, isValid}, reset } = useForm({mode: 'all'});
 
     const submit = async (data) => {
@@ -18,6 +21,7 @@ const Register = () => {
             await userService.createUser(data);
             setResponse({message: "Usuario creado exitosamente", status: 200});
             reset();
+            setRegisterSuccess(true);
         } catch (error) {
             setResponse({message: "Error al crear el usuario, intenta nuevamente o contacte al administrador.", status: error.status});
         } finally {
@@ -25,11 +29,22 @@ const Register = () => {
         }
     }
 
+    useEffect(() => {
+        if (registerSuccess === true) {
+            const timer = setTimeout(() => {
+                navigate("/");
+            }, 3000);
+            return () => clearTimeout(timer);
+        }
+    }, [registerSuccess, navigate]);
 
-    return (
-        <AuthLayout>
+
+    
+        if (registerSuccess === false) {
+            return (
+            <AuthLayout>
             <h1>Crea tu cuenta</h1>
-            <p>Unete a nosotros para gestionar tus ahorros de forma inteligente</p>
+            <p>Unete a nosotros para gestionar tus inversiones y ahorros de forma inteligente</p>
             <div>
                 <form className='form-vertical' onSubmit={handleSubmit(submit)}>
                     <div className='form-group'>
@@ -58,8 +73,9 @@ const Register = () => {
                     </div>
 
                     <div className='form-group'>
-                        <input {...register("password", { required: true })} type="password" placeholder='Contraseña' name="password" />
+                        <input {...register("password", { required: true, minLength: 8 })} type="password" placeholder='Contraseña' name="password" />
                         {errors.password?.type === 'required' && <p>Por favor ingresa una contraseña</p>}
+                        {errors.password?.type === 'minLength' && <p>La contraseña debe tener al menos 8 caracteres</p>}
                     </div>
 
                     <button 
@@ -67,16 +83,24 @@ const Register = () => {
                         type='submit'
                         disabled={loading}
                         >
-                        {loading ? <BeatLoader color="#fff" size={10} /> : "Registrarse"}
+                        {loading ? <BeatLoader size={10} color="#fff" /> : "Registrarse"}
                     </button>
                 </form>
                 <div className="response-message">{response?.message}</div>
-                <p>
-                    ¿Ya tiene una cuenta? <a href="/login">Iniciar sesión</a>
-                </p>
+                <div className="login-link">
+                    <p>¿Ya tiene una cuenta? <b><a href="/">Iniciar sesión</a></b></p>
+                </div>
             </div>
         </AuthLayout>
-    );
+        );
+        } else if (registerSuccess === true) {
+            return (
+            <AuthLayout>
+                <h1>Registro Exitoso</h1>
+                <p>Tu cuenta ha sido creada exitosamente.</p>
+            </AuthLayout>
+            )
+        };
 }
 
 export default Register;

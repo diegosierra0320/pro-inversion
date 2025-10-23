@@ -26,6 +26,28 @@ const userService = {
         throw { message: "Error desconocido. Intenta nuevamente." };
         }
     }
+  },
+
+  async loginUser(data) {
+    try {
+      const response = await axios.post(API_URL + "/login", data);
+      return response.data;
+    } catch (error) {
+      if (error.response) {
+        throw {
+            message:
+                error.response.data.message || "Error al iniciar sesión. Intenta nuevamente.",
+            status:
+                error.response.status
+        };     
+      } else if (error.request) {
+        throw { message: "No se pudo conectar con el servidor." };
+      } else {
+        throw { message: "Error desconocido. Intenta nuevamente." };
+      }
+    }
   }
+
 }
+
 export default userService;
