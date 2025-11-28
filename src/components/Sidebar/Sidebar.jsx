@@ -5,8 +5,6 @@ import { useSelector } from "react-redux";
 const Sidebar = () => {
 
     const location = useLocation();
-    const isSavingPage = location.pathname === "/saving";
-    const isCreditsPage = location.pathname === "/credits";
     const user = useSelector((state) => state.user.data);
     const navigate = useNavigate();
 
@@ -25,28 +23,39 @@ const Sidebar = () => {
                 </div>
                 <nav>
                     <div className='nav-links-top'>
-                    <a href="#">
-                        <span className="material-symbols-outlined">home</span>
-                        Inicio
-                        </a>
-                        <a href="#">
-                            <span className="material-symbols-outlined">account_balance</span>
-                            Transacciones
-                        </a>
 
-                        {!isSavingPage && (
-                            <a href="/saving">
+                        {location.pathname === "/saving" ? (
+                            <a style={{ backgroundColor: '#13a4ec47',
+                                        color: '#13a4ec',
+                                        borderRadius: '8px',
+                                        padding: '5px 0 5px 0',
+                                        }} href="/saving">
                             <span className="material-symbols-outlined">trending_up</span>
                             Inversiones
                             </a>
-                        )}
+                            ) : (
+                            <a href="/saving">
+                            <span className="material-symbols-outlined">trending_up</span>
+                            Inversiones
+                            </a>)
+                        }
 
-                        {!isCreditsPage && (
-                            <a href="/credits">
+                        {location.pathname === "/credits" ? (
+                            <a style={{ backgroundColor: '#13a4ec47',
+                                        color: '#13a4ec',
+                                        borderRadius: '8px',
+                                        padding: '5px 0 5px 0',
+                                        }} href="/credits">
                             <span className="material-symbols-outlined">credit_card</span>
                             Creditos
                             </a>
-                        )}                      
+                            ) : (
+                                <a href="/credits">
+                                    <span className="material-symbols-outlined">credit_card</span>
+                                    Creditos
+                                </a>
+                            )
+                        }                      
                     
                         <a href="#">
                             <span className="material-symbols-outlined">person</span>

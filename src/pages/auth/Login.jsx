@@ -17,16 +17,21 @@ const Login = () => {
     const navigate = useNavigate();
     const { register, handleSubmit, formState: { errors, isValid }, reset } = useForm({mode: 'all'});
 
+    
     const submit = async (data) => {
         setLoginLoading(true);
 
         try {
             const loginResponse = await userService.loginUser(data);
-            setResponseLogin({message: "Inicio de sesión exitoso", status: 200});
-            setLoginSuccess(true);
             localStorage.setItem('token', loginResponse.token);
             dispatch(setUser(loginResponse));
 
+            const userProfile = await userService.getUserProfile(loginResponse.id);
+            dispatch(setUser(userProfile));
+            console.log(userProfile);
+
+            setResponseLogin({message: "Inicio de sesión exitoso", status: 200});
+            setLoginSuccess(true);
         }catch (error) {
             setResponseLogin({message: "Error al iniciar sesión, intenta nuevamente o contacte al administrador.", status: error.status});
             setLoginSuccess(false);
@@ -36,11 +41,12 @@ const Login = () => {
         }
     }
 
+
     useEffect(() => {
         if (loginSuccess === true) {
             const timer = setTimeout(() => {
                 navigate("/saving");
-            }, 3000);
+            }, 2000);
             return () => clearTimeout(timer);
         }
     }, [loginSuccess, navigate]);

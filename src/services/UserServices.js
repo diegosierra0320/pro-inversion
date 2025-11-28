@@ -46,6 +46,26 @@ const userService = {
         throw { message: "Error desconocido. Intenta nuevamente." };
       }
     }
+  },
+
+  async getUserProfile(id) {
+    try {
+      const response = await axios.get(API_URL + "/me/" + id);
+      return response.data;      
+    } catch (error) {
+      if (error.response) {
+        throw {
+            message:
+                error.response.data.message || "Error al obtener el perfil del usuario.",
+            status:
+                error.response.status
+        };     
+      } else if (error.request) {
+        throw { message: "No se pudo conectar con el servidor." };
+      } else {
+        throw { message: "Error desconocido. Intenta nuevamente." };
+      }
+    }
   }
 
 }

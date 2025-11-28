@@ -2,3 +2,133 @@
     display: flex;
     height: 100vh;
 }
+
+.content-credits{
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    max-height: 93%;
+    overflow: hidden;
+}
+
+.content-credits main {
+    min-height: 100%;
+}
+
+.content-credits header {
+    font-size: 25px;
+}
+
+.credit-content-container {
+    display: flex;
+    height: 81vh;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.credit-request-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.credit-request-card p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.credit-status-card {
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 40%;
+}
+
+/*.table-wrapper-request {
+    background-color: white;
+}*/
+
+.credit-status-card p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.table-status {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+}
+
+.table-header-status th {
+    text-align: left;
+    color: gray;
+    padding: 10px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fafafa;
+}
+
+.table-body-status td {
+    padding: 6px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.table-body-status tr:last-child td {
+    border-bottom: none;
+}
+
+.table-body-status tr:hover td{
+    background-color: #fcfcfd;
+}
+
+.credit-paids-card {
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    height: 50%;
+}
+
+.credit-paids-card p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.table-paids {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+}
+
+.table-header-paids th {
+    text-align: left;
+    color: gray;
+    padding: 10px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fafafa;
+}
+
+.table-body-paids td {
+    padding: 6px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+}
+
+.table-body-paids tr:last-child td {
+    border-bottom: none;
+}
+
+.table-body-paids tr:hover td{
+    background-color: #fcfcfd;
+}
+
+
