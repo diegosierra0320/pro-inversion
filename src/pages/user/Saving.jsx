@@ -101,30 +101,49 @@ const Saving = () => {
 
             <div className="content-saving">
                 <main>
-                    <header>
-                        <h3>Inversiones</h3>
+                    <header className="saving-header">
+                        <div>
+                            <span className="saving-eyebrow">Centro financiero</span>
+                            <h1>Mis inversiones</h1>
+                            <p>Consulta el avance de tu meta y el historial de tus aportes.</p>
+                        </div>
+                        <div className="saving-date">
+                            <span className="material-symbols-outlined">calendar_today</span>
+                            <span>{new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })}</span>
+                        </div>
                     </header>
+
                     <div className='summary-saving-container'>
-                        <h3>Progreso de inversion</h3>
+                        <div className="saving-section-heading">
+                            <div>
+                                <span className="saving-eyebrow">Resumen de inversión</span>
+                                <h2>Progreso de tu meta</h2>
+                            </div>
+                        </div>
                         <section>
-                            <div className='summary-balance'>
-                                <p>Inversion total a la fecha</p>
-                                <p className='summary-balance-text'>
-                                    {formatCurrencyEs(totalSavings)}
-                                </p>
+                            <div className='summary-balance summary-balance--accent'>
+                                <span className="summary-icon material-symbols-outlined">account_balance_wallet</span>
+                                <div>
+                                    <span className="summary-label">Inversión total a la fecha</span>
+                                    <strong>{formatCurrencyEs(totalSavings)}</strong>
+                                </div>
                             </div>
                             <div className='summary-balance'>
-                                <p>Meta de retorno inversion</p>
-                                <h5>{savingData?.[0]?.lineName}</h5>
-                                <p>
-                                    {formatCurrencyEs(savingData?.[0]?.targetAmount || 0)}
-                                </p>
+                                <span className="summary-icon summary-icon--goal material-symbols-outlined">flag</span>
+                                <div>
+                                    <span className="summary-label">Meta de retorno</span>
+                                    <strong>{formatCurrencyEs(savingData?.[0]?.targetAmount || 0)}</strong>
+                                    <small>{savingData?.[0]?.lineName || 'Sin meta definida'}</small>
+                                </div>
                             </div>
 
                             <div className='summary-progress'>
                                 <div className='summary-progress-header'>
-                                    <p>Progreso</p>
-                                    <p className='summary-progress-percent'>{progressText}</p>
+                                    <div>
+                                        <span className="summary-icon summary-icon--progress material-symbols-outlined">trending_up</span>
+                                        <span className="summary-label">Progreso de inversión</span>
+                                    </div>
+                                    <strong className='summary-progress-percent'>{progressText}</strong>
                                 </div>
 
                                 <div
@@ -140,6 +159,10 @@ const Saving = () => {
                                         style={{ width: `${progress}%` }}
                                     />
                                 </div>
+                                <div className="progress-footer">
+                                    <span>{formatCurrencyEs(totalSavings)} acumulado</span>
+                                    <span>{formatCurrencyEs(savingData?.[0]?.targetAmount || 0)} meta</span>
+                                </div>
                             </div>
 
                         </section>
@@ -147,7 +170,13 @@ const Saving = () => {
 
                     <div className='history-saving-container'>
                         <div className='history-deposits'>
-                            <h3>Historial de depositos</h3>
+                            <div className="saving-panel-heading">
+                                <div>
+                                    <span className="saving-eyebrow">Movimientos</span>
+                                    <h2>Historial de depósitos</h2>
+                                </div>
+                                <span className="history-count">{sortedSavings.length} registros</span>
+                            </div>
                             <div className='table-wrapper'>
                                 <table className='table'>
                                     <thead className='table-header'>
@@ -170,12 +199,22 @@ const Saving = () => {
                         </div>
 
                         <div className='history-reports'>
-                            <h3>Reporte Mensual</h3>
+                            <div className="saving-panel-heading">
+                                <div>
+                                    <span className="saving-eyebrow">Seguimiento</span>
+                                    <h2>Reporte mensual</h2>
+                                </div>
+                            </div>
                             <div className='history-reports-card'>
                                 <div className='history-reports-content'>
-                                    <p>Progreso de inversion</p>
-                                    <p>{formatCurrencyEs(totalSavings)}</p>
-                                    <p>{formatMonthYearEs(lastItem.createAT)}</p>
+                                    <div>
+                                        <span className="report-icon material-symbols-outlined">monitoring</span>
+                                        <div>
+                                            <span>Progreso de inversión</span>
+                                            <strong>{formatCurrencyEs(totalSavings)}</strong>
+                                        </div>
+                                    </div>
+                                    <span className="report-period">{formatMonthYearEs(lastItem.createAT)}</span>
                                 </div>
 
                                 <div className='history-reports-chart'>

@@ -1,85 +1,43 @@
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow-x: hidden;
-}
-
 .form-vertical {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 13px;
+  margin-top: 24px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  width: 350px;
+  gap: 6px;
+  width: 100%;
 }
 
-.form-group input {
-    flex: 1;
-    min-width: 200px;
-    min-height: 35px;
-    padding-left: 13px;
-    border-radius: 8px;
-    background-color: var(--color-background);
-    border: 1px solid #ccc;
-}
-
-.form-group p {
-  flex-direction: column;
-  margin-top: 4px;
-  margin-bottom: 4px;
-  font-size: 13px;
-  color: red;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  color: var(--color-text);
-  background-color: var(--color-secondary);
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: var(--color-primary);
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
+.form-group label { color: #334155; font-size: 13px; font-weight: 800; }
+.form-group input { width: 100%; min-height: 42px; padding: 0 13px; color: var(--color-text); background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; outline: none; }
+.form-group input:focus { border-color: var(--color-secondary); box-shadow: 0 0 0 3px rgba(99, 91, 255, .13); }
+.form-group .error-message { color: #dc2626; font-size: 12px; font-weight: 600; }
 .response-message {
-  color: red;
+  color: #dc2626;
   font-size: 13px;
-  max-width: 350px;
-  margin-top: 10px;
+  font-weight: 700;
+  margin-top: 14px;
 }
 
 .login-link {
-  margin-top: 15px;
+  margin-top: 19px;
+  color: #64748b;
   font-size: 14px;
+  text-align: center;
 }
 
 .login-link a {
   color: var(--color-secondary);
+  font-weight: 800;
   text-decoration: none;
 }
 
 @media (max-width: 640px) {
-  .form-vertical { width: 100%; }
-  .form-group { width: 100%; }
-  .form-group input { width: 100%; min-width: 0; min-height: 44px; }
-  .form-vertical button { width: 100%; min-height: 44px; }
+  .form-vertical { gap: 15px; margin-top: 22px; }
+  .form-group input { min-height: 48px; }
+  .auth-submit-button { min-height: 50px; margin-top: 3px; }
 }

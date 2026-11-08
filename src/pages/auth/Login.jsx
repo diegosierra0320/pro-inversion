@@ -1,4 +1,4 @@
-import { set, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import AuthLayout from '../../layouts/AuthLayout';
 import './Login.css';
 import { useEffect, useState } from 'react';
@@ -53,33 +53,36 @@ const Login = () => {
 
     return (
         <AuthLayout>
-            <h1>Inicia sesión en tu cuenta</h1>
-            <p>Gestiona tus inversiones de forma eficiente</p>
+            <span className="auth-form-eyebrow">Bienvenido de nuevo</span>
+            <h1>Ingresa a tu cuenta</h1>
+            <p className="auth-form-intro">Gestiona tus inversiones de forma eficiente.</p>
 
             <form className='form-vertical-login' onSubmit={handleSubmit(submit)}>
                 <div className='form-group-login'>
-                    <input {...register("email", { required: true })} type="text" placeholder="Correo electrónico" />
+                    <label htmlFor="login-email">Correo electrónico</label>
+                    <input {...register("email", { required: true })} id="login-email" type="email" placeholder="nombre@correo.com" autoComplete="email" />
                     {errors.email && <span className='error-message'>Este campo es obligatorio</span>}
                 </div>
 
                 <div className='form-group-login'>
-                    <input {...register("password", { required: true, minLength: 8 })} type="password" placeholder="Contraseña" />
-                    {errors.password?.type === 'required' && <p>Por favor ingresa una contraseña</p>}
+                    <label htmlFor="login-password">Contraseña</label>
+                    <input {...register("password", { required: true, minLength: 8 })} id="login-password" type="password" placeholder="Ingresa tu contraseña" autoComplete="current-password" />
+                    {errors.password?.type === 'required' && <span className='error-message'>Por favor ingresa una contraseña</span>}
                     {errors.password?.type === 'minLength' && <span className='error-message'>La contraseña debe tener al menos 8 caracteres</span>}
                 </div>
 
-                <a href="/forgot-password">¿Olvidaste tu contraseña?</a>
+                <a className="forgot-password" href="/forgot-password">¿Olvidaste tu contraseña?</a>
                 <button
-                    style={{ backgroundColor: isValid ? '#13a4ec' : '#ccc' }} 
+                    className="auth-submit-button"
                     type="submit"
-                    disabled={loginLoading}
+                    disabled={loginLoading || !isValid}
                     >
                     {loginLoading ? <BeatLoader size={10} color="#fff" /> : "Iniciar sesión"}
                 </button>
             </form>
-            <p>{responseLogin?.message}</p>
+            {responseLogin?.message && <p className={`auth-response ${responseLogin.status === 200 ? 'auth-response--success' : ''}`}>{responseLogin.message}</p>}
             <div className='register-link'>
-                <p>¿No tiene una cuenta? <b><a href="/register">Crear una cuenta nueva</a></b></p>
+                <p>¿No tienes una cuenta? <a href="/register">Crear una cuenta nueva</a></p>
             </div>
         </AuthLayout>
     );

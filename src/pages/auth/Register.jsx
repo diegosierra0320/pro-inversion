@@ -43,52 +43,59 @@ const Register = () => {
         if (registerSuccess === false) {
             return (
             <AuthLayout>
+            <span className="auth-form-eyebrow">Tu espacio financiero</span>
             <h1>Crea tu cuenta</h1>
-            <p>Unete a nosotros para gestionar tus inversiones y ahorros de forma inteligente</p>
+            <p className="auth-form-intro">Regístrate para gestionar tus inversiones y ahorros de forma inteligente.</p>
             <div>
                 <form className='form-vertical' onSubmit={handleSubmit(submit)}>
                     <div className='form-group'>
-                        <input {...register("name", { required: true })} type="text" placeholder='Nombres' name="name" />
-                        {errors.name?.type === 'required' && <p>Por favor ingresa tu nombre</p>}
+                        <label htmlFor="register-name">Nombres</label>
+                        <input {...register("name", { required: true })} id="register-name" type="text" placeholder='Tus nombres' autoComplete="given-name" />
+                        {errors.name?.type === 'required' && <span className="error-message">Por favor ingresa tu nombre</span>}
                     </div>
 
                     <div className='form-group'>
-                        <input {...register("last_name", { required: true })} type="text" placeholder='Apellidos' name="last_name" />
-                        {errors.last_name?.type === 'required' && <p>Por favor ingresa tus apellidos</p>}
+                        <label htmlFor="register-last-name">Apellidos</label>
+                        <input {...register("last_name", { required: true })} id="register-last-name" type="text" placeholder='Tus apellidos' autoComplete="family-name" />
+                        {errors.last_name?.type === 'required' && <span className="error-message">Por favor ingresa tus apellidos</span>}
                     </div>
 
                     <div className='form-group'>
-                        <input {...register("email", { required: true })} type="email" placeholder='Correo electronico' name="email" />
-                        {errors.email?.type === 'required' && <p>Por favor ingresa tu correo electronico</p>}
+                        <label htmlFor="register-email">Correo electrónico</label>
+                        <input {...register("email", { required: true })} id="register-email" type="email" placeholder='nombre@correo.com' autoComplete="email" />
+                        {errors.email?.type === 'required' && <span className="error-message">Por favor ingresa tu correo electrónico</span>}
                     </div>
 
                     <div className='form-group'>
-                        <input {...register("phone", { required: true })} type="text" placeholder='Telefono' name="phone" />
-                        {errors.phone?.type === 'required' && <p>Por favor ingresa tu telefono</p>}
+                        <label htmlFor="register-phone">Teléfono</label>
+                        <input {...register("phone", { required: true })} id="register-phone" type="tel" placeholder='Tu número de contacto' autoComplete="tel" />
+                        {errors.phone?.type === 'required' && <span className="error-message">Por favor ingresa tu teléfono</span>}
                     </div>
 
                     <div className='form-group'>
-                        <input {...register("address", { required: true })} type="text" placeholder='Direccion' name="address" />
-                        {errors.address?.type === 'required' && <p>Por favor ingresa una direccion</p>}
+                        <label htmlFor="register-address">Dirección</label>
+                        <input {...register("address", { required: true })} id="register-address" type="text" placeholder='Tu dirección' autoComplete="street-address" />
+                        {errors.address?.type === 'required' && <span className="error-message">Por favor ingresa una dirección</span>}
                     </div>
 
                     <div className='form-group'>
-                        <input {...register("password", { required: true, minLength: 8 })} type="password" placeholder='Contraseña' name="password" />
-                        {errors.password?.type === 'required' && <p>Por favor ingresa una contraseña</p>}
-                        {errors.password?.type === 'minLength' && <p>La contraseña debe tener al menos 8 caracteres</p>}
+                        <label htmlFor="register-password">Contraseña</label>
+                        <input {...register("password", { required: true, minLength: 8 })} id="register-password" type="password" placeholder='Mínimo 8 caracteres' autoComplete="new-password" />
+                        {errors.password?.type === 'required' && <span className="error-message">Por favor ingresa una contraseña</span>}
+                        {errors.password?.type === 'minLength' && <span className="error-message">La contraseña debe tener al menos 8 caracteres</span>}
                     </div>
 
                     <button 
-                        style={{ backgroundColor: isValid ? '#13a4ec' : '#ccc' }} 
+                        className="auth-submit-button"
                         type='submit'
-                        disabled={loading}
+                        disabled={loading || !isValid}
                         >
                         {loading ? <BeatLoader size={10} color="#fff" /> : "Registrarse"}
                     </button>
                 </form>
-                <div className="response-message">{response?.message}</div>
+                {response?.message && <div className={`response-message ${response.status === 200 ? 'auth-response--success' : ''}`}>{response.message}</div>}
                 <div className="login-link">
-                    <p>¿Ya tiene una cuenta? <b><a href="/">Iniciar sesión</a></b></p>
+                    <p>¿Ya tienes una cuenta? <a href="/">Iniciar sesión</a></p>
                 </div>
             </div>
         </AuthLayout>
@@ -96,8 +103,11 @@ const Register = () => {
         } else if (registerSuccess === true) {
             return (
             <AuthLayout>
-                <h1>Registro Exitoso</h1>
-                <p>Tu cuenta ha sido creada exitosamente.</p>
+                <div className="auth-success">
+                    <span className="material-symbols-outlined">check_circle</span>
+                    <h1>Registro exitoso</h1>
+                    <p>Tu cuenta ha sido creada. Te llevaremos al inicio de sesión.</p>
+                </div>
             </AuthLayout>
             )
         };

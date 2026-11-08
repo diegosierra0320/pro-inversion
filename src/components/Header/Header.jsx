@@ -10,7 +10,7 @@ function Header() {
     
         return (
             <header className="header">
-                <div className="header-logo">Sierra Inversiones</div>
+                <div className="header-logo">Pro Inversion</div>
                 <nav className="header-nav">
                     <p>Inicio</p>
                     <p>Caracteristicas</p>

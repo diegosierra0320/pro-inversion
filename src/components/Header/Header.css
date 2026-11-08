@@ -42,9 +42,9 @@
 }
 
 @media (max-width: 640px) {
-    .header { height: auto; min-height: 56px; padding: 12px 16px; gap: 12px; }
-    .header-logo { flex: 0 0 auto; font-size: 14px; font-weight: 800; }
+    .header { height: 64px; min-height: 64px; padding: 12px 18px; gap: 12px; }
+    .header-logo { flex: 0 0 auto; color: var(--color-primary); font-size: 15px; font-weight: 800; }
     .header-nav { display: none; }
     .header-button-container { flex: 1; }
-    .header-button { padding: 9px 10px; font-size: 12px; }
+    .header-button { min-height: 38px; padding: 9px 12px; color: #fff; font-size: 12px; font-weight: 800; background: var(--color-secondary); border-radius: 6px; }
 }
