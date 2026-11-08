@@ -3,7 +3,7 @@ import Modal from "../../components/Modal/Modal";
 import Sidebar from "../../components/Sidebar/Sidebar";
 import './Profile.css';
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import ModalSaving from "../../components/Modal/ModalSaving";
 import savingServices from "../../services/savingServices";
 import { setSaving } from "../../redux/savingSlice";
@@ -14,14 +14,13 @@ const Profile = () => {
 
     const [isOpen, setIsOpen] = useState(false);
     const [isOpenModalSaving, setIsOpenModalSaving] = useState(false);
+    const dispatch = useDispatch();
     const savingForm = useForm({ mode: 'all', shouldUnregister: true });
     const creditForm = useForm({ mode: 'all', shouldUnregister: true });
 
-    const { register: registerSaving, handleSubmit: handleSubmitSaving, 
-        formState: { errorsSaving, isValid: isValidSaving }, reset: resetSaving } = savingForm;
+    const { register: registerSaving, handleSubmit: handleSubmitSaving, reset: resetSaving } = savingForm;
     const user = useSelector((state) => state.user.data);
-    const { register: registerCredit, handleSubmit: handleSubmitCredit, 
-        formState: { errorsCredit, isValid: isValidCredit }, reset: resetCredit } = creditForm;
+    const { register: registerCredit, handleSubmit: handleSubmitCredit, reset: resetCredit } = creditForm;
     
 
     const onSubmitSaving = async (data) => {

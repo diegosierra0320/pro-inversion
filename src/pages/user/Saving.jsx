@@ -21,7 +21,7 @@ const toDate = (value) => {
 const Saving = () => {
     const dispatch = useDispatch();
     const user = useSelector((state) => state.user?.data);
-    const savingData = useSelector((state) => state.saving?.data) || [];
+    const savingData = useSelector((state) => state.saving?.data);
 
     useEffect(() => {
         const fetchSavings = async () => {

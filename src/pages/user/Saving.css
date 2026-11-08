@@ -185,3 +185,21 @@
     color: black;
 }
 
+@media (max-width: 640px) {
+    .saving-container { display: block; min-height: 100vh; }
+    .content-saving { width: auto; max-height: none; padding: 18px 14px 32px; overflow: visible; }
+    .content-saving header { font-size: 20px; }
+    .content-saving > section { flex: initial; }
+    .summary-saving-container h3, .history-saving-container h3 { font-size: 16px; }
+    .summary-saving-container section { flex-direction: column; gap: 12px; }
+    .summary-balance, .summary-progress { width: 100%; min-height: 100px; padding: 16px; }
+    .summary-balance-text { padding-top: 4px; }
+    .summary-balance p:last-child { font-size: 24px; }
+    .history-saving-container { flex-direction: column; gap: 24px; min-height: 0; max-height: none; margin-top: 24px; }
+    .history-deposits, .history-reports { width: 100%; }
+    .table-wrapper { max-height: 260px; overflow: auto; }
+    .table { min-width: 420px; }
+    .history-reports-card { min-height: 0; padding: 16px; }
+    .history-reports-chart { width: 100%; min-height: 200px; }
+}
+

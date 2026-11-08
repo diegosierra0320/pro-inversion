@@ -70,3 +70,15 @@
     font-size: 16px;
     font-weight: 500;
 }
+
+@media (max-width: 640px) {
+    .profile-container { display: block; min-height: 100vh; }
+    .content-profile { width: auto; max-height: none; padding: 18px 14px 32px; overflow: visible; gap: 12px; }
+    .content-profile > h2 { margin: 4px 0 8px; font-size: 24px; color: var(--color-primary); }
+    .profile-card { height: auto; min-height: 0; padding: 18px; align-items: stretch; }
+    .section-profile h3 { margin-top: 0; font-size: 16px; }
+    .profile-item input { width: 100%; min-height: 42px; }
+    .profile-services-request-card { height: auto; min-height: 72px; padding: 16px; gap: 12px; }
+    .profile-services-request-card p { margin: 0; font-size: 14px; }
+    .profile-services-request-card button { padding: 10px 12px; font-size: 12px; white-space: nowrap; }
+}
