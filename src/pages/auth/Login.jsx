@@ -28,7 +28,6 @@ const Login = () => {
 
             const userProfile = await userService.getUserProfile(loginResponse.id);
             dispatch(setUser(userProfile));
-            console.log(userProfile);
 
             setResponseLogin({message: "Inicio de sesión exitoso", status: 200});
             setLoginSuccess(true);
@@ -45,7 +44,7 @@ const Login = () => {
     useEffect(() => {
         if (loginSuccess === true) {
             const timer = setTimeout(() => {
-                navigate("/saving");
+                navigate("/profile");
             }, 2000);
             return () => clearTimeout(timer);
         }
@@ -55,7 +54,7 @@ const Login = () => {
     return (
         <AuthLayout>
             <h1>Inicia sesión en tu cuenta</h1>
-            <p>Gestiona tus inversiones de forma eficiente.</p>
+            <p>Gestiona tus inversiones de forma eficiente</p>
 
             <form className='form-vertical-login' onSubmit={handleSubmit(submit)}>
                 <div className='form-group-login'>

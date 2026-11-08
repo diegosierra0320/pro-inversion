@@ -23,7 +23,7 @@ body {
     min-height: 35px;
     padding-left: 13px;
     border-radius: 8px;
-    background-color: #f6f7f8;
+    background-color: var(--color-background);
     border: 1px solid #ccc;
 }
 
@@ -47,13 +47,13 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  color: #f6f7f8;
-  background-color: #13a4ec;
+  color: var(--color-text);
+  background-color: var(--color-secondary);
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #1806a5;
+  border-color: var(--color-primary);
 }
 button:focus,
 button:focus-visible {
@@ -73,6 +73,6 @@ button:focus-visible {
 }
 
 .login-link a {
-  color: #13a4ec;
+  color: var(--color-secondary);
   text-decoration: none;
 }

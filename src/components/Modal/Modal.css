@@ -1,0 +1,30 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 37, 64, .55);
+}
+
+.modal {
+    width: min(400px, calc(100vw - 32px));
+    padding: 24px;
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    text-align: left;
+    box-shadow: 0 20px 50px rgba(10, 37, 64, .22);
+}
+
+.button-container { display: flex; justify-content: center; }
+.modal-form button { margin-top: 5px; padding: 8px 12px; border: 0; border-radius: 6px; color: #fff; background-color: var(--color-secondary); cursor: pointer; }
+.modal-form button:hover { background-color: #5149e6; }
+.close-btn { margin-top: 5px; padding: 8px 12px; border: 0; border-radius: 6px; color: #fff; background-color: var(--color-primary); cursor: pointer; }
+.close-btn:hover { background-color: #183c62; }
+.modal-item { margin-bottom: 10px; }
+.modal-item .label { display: block; margin-bottom: 2px; color: var(--color-text); font-size: 14px; font-weight: 600; }
+.modal-item input { width: 100%; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 6px; box-sizing: border-box; background-color: var(--color-background); color: var(--color-text); }

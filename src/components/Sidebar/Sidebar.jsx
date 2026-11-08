@@ -25,11 +25,7 @@ const Sidebar = () => {
                     <div className='nav-links-top'>
 
                         {location.pathname === "/saving" ? (
-                            <a style={{ backgroundColor: '#13a4ec47',
-                                        color: '#13a4ec',
-                                        borderRadius: '8px',
-                                        padding: '5px 0 5px 0',
-                                        }} href="/saving">
+                               <a className="active" href="/saving">
                             <span className="material-symbols-outlined">trending_up</span>
                             Inversiones
                             </a>
@@ -41,11 +37,7 @@ const Sidebar = () => {
                         }
 
                         {location.pathname === "/credits" ? (
-                            <a style={{ backgroundColor: '#13a4ec47',
-                                        color: '#13a4ec',
-                                        borderRadius: '8px',
-                                        padding: '5px 0 5px 0',
-                                        }} href="/credits">
+                               <a className="active" href="/credits">
                             <span className="material-symbols-outlined">credit_card</span>
                             Creditos
                             </a>
@@ -55,12 +47,21 @@ const Sidebar = () => {
                                     Creditos
                                 </a>
                             )
-                        }                      
-                    
-                        <a href="#">
+                        }
+
+                        {location.pathname === "/profile" ? (
+                               <a className="active" href="/profile">
                             <span className="material-symbols-outlined">person</span>
                             Perfil
-                        </a>
+                            </a>
+                            ) : (
+                                <a href="/profile">
+                                    <span className="material-symbols-outlined">person</span>
+                                    Perfil
+                                </a>
+                            )
+                        }                         
+                    
                     </div>
 
                     <div className='nav-links-bottom'>

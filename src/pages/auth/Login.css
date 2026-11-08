@@ -23,7 +23,7 @@ body {
     min-height: 35px;
     padding-left: 13px;
     border-radius: 8px;
-    background-color: #f6f7f8;
+    background-color: var(--color-background);
     border: 1px solid #ccc;
 }
 
@@ -35,7 +35,7 @@ body {
 
 .form-vertical-login a {
   text-decoration: none;
-  color: #13a4ec;
+  color: var(--color-secondary);
   margin: 20px 0 20px 0;
 }
 
@@ -46,5 +46,5 @@ body {
 
 .register-link a {
   text-decoration: none;
-  color: #13a4ec;
+  color: var(--color-secondary);
 }

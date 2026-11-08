@@ -1,134 +1,47 @@
-.credits-container{
-    display: flex;
-    height: 100vh;
-}
-
-.content-credits{
-    width: 85%;
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    max-height: 93%;
-    overflow: hidden;
-}
-
-.content-credits main {
-    min-height: 100%;
-}
-
-.content-credits header {
-    font-size: 25px;
-}
-
-.credit-content-container {
-    display: flex;
-    height: 81vh;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.credit-request-card {
-    background-color: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    height: 10%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.credit-request-card p {
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.credit-status-card {
-    background-color: white;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    height: 40%;
-}
-
-/*.table-wrapper-request {
-    background-color: white;
-}*/
-
-.credit-status-card p {
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.table-status {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 15px;
-}
-
-.table-header-status th {
-    text-align: left;
-    color: gray;
-    padding: 10px 15px;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #fafafa;
-}
-
-.table-body-status td {
-    padding: 6px 16px;
-    border-bottom: 1px solid #e5e7eb;
-    background: #fff;
-}
-
-.table-body-status tr:last-child td {
-    border-bottom: none;
-}
-
-.table-body-status tr:hover td{
-    background-color: #fcfcfd;
-}
-
-.credit-paids-card {
-    background-color: white;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    height: 50%;
-}
-
-.credit-paids-card p {
-    font-size: 16px;
-    font-weight: 500;
-}
-
-.table-paids {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 15px;
-}
-
-.table-header-paids th {
-    text-align: left;
-    color: gray;
-    padding: 10px 15px;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #fafafa;
-}
-
-.table-body-paids td {
-    padding: 6px 16px;
-    border-bottom: 1px solid #e5e7eb;
-    background: #fff;
-}
-
-.table-body-paids tr:last-child td {
-    border-bottom: none;
-}
-
-.table-body-paids tr:hover td{
-    background-color: #fcfcfd;
-}
-
-
+.credits-container { display: flex; min-height: 100vh; background: var(--color-background); }
+.content-credits { flex: 1; min-width: 0; padding: 38px 44px 56px; overflow: auto; }
+.content-credits main { max-width: 1480px; margin: 0 auto; }
+.credits-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 30px; }
+.eyebrow { display: block; color: var(--color-secondary); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.credits-header h1 { margin: 8px 0 6px; color: var(--color-primary); font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -.03em; }
+.credits-header p { margin: 0; color: #64748B; font-size: 14px; }
+.header-date { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text); background: rgba(255,255,255,.55); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.header-date .material-symbols-outlined { color: var(--color-secondary); font-size: 18px; }
+.credit-content-container { display: flex; flex-direction: column; gap: 30px; }
+.credit-overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.overview-card { display: flex; align-items: center; gap: 14px; min-height: 106px; padding: 20px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); box-shadow: 0 8px 24px rgba(10, 37, 64, .06); }
+.overview-card--accent { color: #fff; border-color: var(--color-primary); background: var(--color-primary); }
+.overview-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; color: var(--color-secondary); background: #EEEDFF; font-size: 22px; }
+.overview-card--accent .overview-icon { color: #fff; background: rgba(255,255,255,.16); }
+.overview-label { display: block; margin-bottom: 5px; color: #64748B; font-size: 12px; font-weight: 700; }
+.overview-card--accent .overview-label { color: #CBD5E1; }
+.overview-card strong { display: block; color: var(--color-text); font-size: 20px; letter-spacing: -.02em; }
+.overview-card--accent strong { color: #fff; }
+.credit-request-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px 28px; border-radius: 14px; color: #fff; background: linear-gradient(110deg, var(--color-primary), #183C62); box-shadow: 0 14px 28px rgba(10, 37, 64, .16); }
+.credit-request-card h2, .section-heading h2 { margin: 6px 0 4px; color: inherit; font-size: 19px; letter-spacing: -.02em; }
+.credit-request-card p { margin: 0; color: #D8E2ED; font-size: 13px; }
+.primary-action { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; border-radius: 9px; color: #fff; background: var(--color-secondary); cursor: pointer; font-size: 13px; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+.primary-action:hover { transform: translateY(-2px); background: #5149E6; }
+.primary-action .material-symbols-outlined { font-size: 19px; }
+.credit-section { display: flex; flex-direction: column; gap: 12px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.section-heading h2 { color: var(--color-text); }
+.section-count { color: #64748B; font-size: 12px; font-weight: 700; }
+.credit-status-card, .credit-paids-card { overflow: hidden; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); box-shadow: 0 8px 24px rgba(10, 37, 64, .06); }
+.table-wrapper-request, .table-wrapper-paids { overflow-x: auto; }
+.table-status, .table-paids { width: 100%; min-width: 920px; border-collapse: collapse; font-size: 13px; }
+.table-header-status th, .table-header-paids th { padding: 15px 18px; border-bottom: 1px solid var(--color-border); color: #64748B; background: #FBFCFE; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.table-body-status td, .table-body-paids td { padding: 16px 18px; border-bottom: 1px solid #EEF1F5; color: #475569; white-space: nowrap; }
+.table-body-status td strong, .table-body-paids td strong { color: var(--color-text); }
+.table-body-status tr:last-child td, .table-body-paids tr:last-child td { border-bottom: 0; }
+.table-body-status tr:hover td, .table-body-paids tr:hover td { background: #F1F1FF; }
+.status-badge { display: inline-flex; align-items: center; min-width: 82px; justify-content: center; padding: 5px 9px; border-radius: 999px; background: #EEF1F5; color: #475569; font-size: 11px; font-weight: 800; text-transform: capitalize; }
+.status-badge--pending { background: #FFF3D4; color: #A56A00; }
+.status-badge--rejected { background: #FFE3E1; color: #B24742; }
+.status-badge--approved { background: #DDF5E7; color: #19734B; }
+.empty-state { height: 150px; color: #64748B !important; text-align: center; }
+.empty-state span, .empty-state strong { display: block; margin: 5px auto; }
+.empty-state .material-symbols-outlined { color: #A4B1C2; font-size: 28px; }
+.empty-state--small { height: 100px; }
+@media (max-width: 900px) { .content-credits { padding: 28px 24px 40px; } .sidebar-saving { width: 188px; min-width: 188px; } .credit-overview { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .credits-container { display: block; } .sidebar-saving { width: auto; min-width: 0; margin: 12px; padding: 14px; border-radius: 14px; } .user-name-saving { margin-bottom: 10px; } .sidebar-saving p { flex-direction: row; align-items: center; justify-content: center; margin: 0; } .sidebar-saving p .material-symbols-outlined { font-size: 28px !important; } .sidebar-saving nav, .nav-links-top { gap: 4px; } .sidebar-saving nav { flex-direction: row; align-items: center; } .nav-links-top { flex: 1; flex-direction: row; margin: 0; } .nav-links-bottom { margin: 0; } .sidebar-saving a { justify-content: center; padding: 10px; font-size: 0; } .sidebar-saving a .material-symbols-outlined { font-size: 22px; } .content-credits { padding: 18px 14px 32px; } .credits-header { margin-bottom: 22px; } .header-date { display: none; } .credit-request-card { align-items: flex-start; flex-direction: column; padding: 22px; } .primary-action { width: 100%; justify-content: center; } }

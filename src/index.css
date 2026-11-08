@@ -1,17 +1,31 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --color-primary: #0A2540;
+  --color-secondary: #635BFF;
+  --color-background: #F8F9FA;
+  --color-text: #1A1F36;
+  --color-border: #E5E7EB;
+  --color-surface: #FFFFFF;
+  font-family: "Manrope", "Segoe UI", sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
   color-scheme: light;
-  color: #221010;
-  background-color: #f6f7f8;
-
+  color: var(--color-text);
+  background-color: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-background);
+}
+
+button, input { font: inherit; }
 
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
@@ -27,7 +41,3 @@
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
 }
-
-
-
-

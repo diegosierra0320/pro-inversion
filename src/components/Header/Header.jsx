@@ -10,7 +10,7 @@ function Header() {
     
         return (
             <header className="header">
-                <div className="header-logo">Pro Inversion</div>
+                <div className="header-logo">Sierra Inversiones</div>
                 <nav className="header-nav">
                     <p>Inicio</p>
                     <p>Caracteristicas</p>
@@ -21,7 +21,7 @@ function Header() {
                 {!isLoginPage && (
                     <div className="header-button-container">
                         <button className="header-button"
-                        onClick={() => navigate("/login")}
+                        onClick={() => navigate("/")}
                         >
                         Iniciar sesión
                         </button> 

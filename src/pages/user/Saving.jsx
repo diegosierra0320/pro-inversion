@@ -1,56 +1,67 @@
 import './Saving.css';
 import Sidebar from '../../components/Sidebar/Sidebar';
-import { useSelector } from 'react-redux';
-import { useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useMemo } from 'react';
 import { Line, ResponsiveContainer, Tooltip, XAxis, Area, AreaChart } from 'recharts';
+import savingServices from '../../services/savingServices';
+import { setSaving } from '../../redux/savingSlice';
 
 
 const clamp = (num, min, max) => Math.max(min, Math.min(max, num));
 
+const toDate = (value) => {
+    if (!value) return new Date(0);
+    if (value instanceof Date) return value;
+    if (typeof value === 'number') {
+        return new Date(value < 1e12 ? value * 1000 : value);
+    }
+    return new Date(value);
+};
+
 const Saving = () => {
+    const dispatch = useDispatch();
+    const user = useSelector((state) => state.user?.data);
+    const savingData = useSelector((state) => state.saving?.data) || [];
 
-    const user = useSelector((state) => state.user.data);
-
-    const toDate = (value) => {
-        if (!value) return new Date(0);
-        if (value instanceof Date) return value;
-        if (typeof value === 'number') {
-            return new Date(value < 1e12 ? value * 1000 : value);
-        }
-        return new Date(value);
-    };
+    useEffect(() => {
+        const fetchSavings = async () => {
+            if (!user?.id) return;
+            try {
+                const data = await savingServices.getSavingList(user.id);
+                dispatch(setSaving(Array.isArray(data) ? data : []));
+            } catch (error){error.message};        
+        };
+        fetchSavings();
+    }, [user?.id, dispatch]);
 
     //Function to order savings by date
     const sortedSavings = useMemo(() => {
-        const all = (user?.savings ?? []).flatMap((s) => s?.savingDTOS ?? []);
+        const all = (savingData ?? []).flatMap((s) => s?.savingInstallments ?? []);
         return all
             .map((d) => ({
                 ...d,
                 _date: toDate(d?.createAT),
             }))
             .sort((a, b) => a._date - b._date);
-    }, [user]);
-    
-    const lastItem = sortedSavings[sortedSavings.length - 1];
+    }, [savingData]);
 
-    let totalSavings = 0;
-    let savingGoal = 0;
+    let lastItem;
 
-    if(user && Array.isArray(user.savings)) {
-        for(let i = 0; i < user.savings.length; i++){
-        const saving = user.savings[i];
-
-        if(!saving || !Array.isArray(saving.savingDTOS)) continue;
-
-            for(let j = 0; j < saving.savingDTOS.length; j++){
-                const dto = saving.savingDTOS[j];
-                const amount = Number(dto && dto.amount) || 0;
-
-                totalSavings += amount;
-                savingGoal = amount * 11;
-            }
-        }
+    if (sortedSavings.length === 0) {
+        lastItem = { createAT: new Date() };
+    } else {
+        lastItem = sortedSavings[sortedSavings.length - 1];
     }
+    
+    let totalSavings = 0;
+    
+    if(savingData && Array.isArray(savingData?.[0]?.savingInstallments)){
+        for(let i = 0; i < savingData?.[0]?.savingInstallments.length; i++){
+            const data = savingData?.[0]?.savingInstallments[i];
+            const amount = Number(data && data.amount) || 0;
+            totalSavings += amount;
+        };
+    };
 
     const formatCurrencyEs = (amount) => 
         new Intl.NumberFormat("es-CO", {
@@ -78,8 +89,7 @@ const Saving = () => {
             month: "short",
         });
 
-
-    const rawProgress = savingGoal > 0 ? (totalSavings / savingGoal * 100) : 0;
+    const rawProgress = savingData?.[0]?.targetAmount > 0 ? (totalSavings / savingData?.[0].targetAmount * 100) : 0;
     const progress = clamp(rawProgress, 0, 100);
 
     const progressText = `${progress.toFixed(0)}%`;
@@ -95,18 +105,19 @@ const Saving = () => {
                         <h3>Inversiones</h3>
                     </header>
                     <div className='summary-saving-container'>
-                        <h3>Saldo Actual</h3>
+                        <h3>Progreso de inversion</h3>
                         <section>
                             <div className='summary-balance'>
-                                <p>Saldo Total</p>
-                                <p>
+                                <p>Inversion total a la fecha</p>
+                                <p className='summary-balance-text'>
                                     {formatCurrencyEs(totalSavings)}
                                 </p>
                             </div>
                             <div className='summary-balance'>
                                 <p>Meta de retorno inversion</p>
+                                <h5>{savingData?.[0]?.lineName}</h5>
                                 <p>
-                                    {formatCurrencyEs(savingGoal)}
+                                    {formatCurrencyEs(savingData?.[0]?.targetAmount || 0)}
                                 </p>
                             </div>
 
