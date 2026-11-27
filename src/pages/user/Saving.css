@@ -46,8 +46,8 @@
 .history-reports-card { min-height: 337px; padding: 22px; }
 .history-reports-content { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .history-reports-content > div { display: flex; align-items: center; gap: 12px; }
-.report-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 8px; color: var(--color-secondary); background: #eeedff; }
-.history-reports-content span { display: block; color: #64748b; font-size: 12px; font-weight: 700; }
+.report-icon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 8px; color: var(--color-secondary); background: #eeedff; font-size: 22px; }
+.history-reports-content span:not(.material-symbols-outlined) { display: block; color: #64748b; font-size: 12px; font-weight: 700; }
 .history-reports-content strong { display: block; margin-top: 3px; color: var(--color-primary); font-size: 19px; letter-spacing: 0; }
 .history-reports-content .report-period { color: #64748b; font-size: 11px; text-align: right; text-transform: capitalize; }
 .history-reports-chart { height: 230px; margin-top: 19px; }
@@ -75,4 +75,3 @@
     .history-reports-content .report-period { max-width: 96px; line-height: 1.35; }
     .history-reports-chart { height: 210px; }
 }
-

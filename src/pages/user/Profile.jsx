@@ -60,86 +60,135 @@ const Profile = () => {
             <Sidebar />
 
             <div className="content-profile">
-                <h2>Perfil de usuario</h2>
-                <section className="profile-card">
-                    
-                    <div className="section-profile">
-                        <h3>Informacion personal</h3>
-
-                        <div className="profile-item">
-                            <label className="label">Nombres</label>
-                            <input type="text" defaultValue={user?.name}/>
+                <main>
+                    <header className="profile-header">
+                        <div>
+                            <span className="profile-eyebrow">Centro financiero</span>
+                            <h1>Mi perfil</h1>
+                            <p>Consulta tu información personal y gestiona tus productos financieros.</p>
                         </div>
-
-                        <div className="profile-item">
-                            <label className="label">Apellidos</label>
-                            <input type="text" defaultValue={user?.last_name}/>
+                        <div className="profile-date">
+                            <span className="material-symbols-outlined">calendar_today</span>
+                            <span>{new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })}</span>
                         </div>
+                    </header>
 
-                        <div className="profile-item">
-                            <label className="label">Correo</label>
-                            <input type="text" defaultValue={user?.email}/>
-                        </div>
+                    <div className="profile-content">
+                        <section className="profile-section">
+                            <div className="profile-section-heading">
+                                <div>
+                                    <span className="profile-eyebrow">Datos de la cuenta</span>
+                                    <h2>Información personal</h2>
+                                </div>
+                            </div>
 
-                        <div className="profile-item">
-                            <label className="label">Telefono</label>
-                            <input type="text" defaultValue={user?.phone}/>
-                        </div>
+                            <div className="profile-card">
+                                <div className="profile-card-intro">
+                                    <span className="profile-avatar material-symbols-outlined">person</span>
+                                    <div>
+                                        <strong>{`${user?.name ?? ''} ${user?.last_name ?? ''}`.trim() || 'Usuario'}</strong>
+                                        <span>{user?.email || 'Correo no registrado'}</span>
+                                    </div>
+                                </div>
 
+                                <div className="profile-fields">
+                                    <div className="profile-item">
+                                        <label className="label" htmlFor="profile-name">Nombres</label>
+                                        <input id="profile-name" type="text" defaultValue={user?.name}/>
+                                    </div>
+
+                                    <div className="profile-item">
+                                        <label className="label" htmlFor="profile-last-name">Apellidos</label>
+                                        <input id="profile-last-name" type="text" defaultValue={user?.last_name}/>
+                                    </div>
+
+                                    <div className="profile-item">
+                                        <label className="label" htmlFor="profile-email">Correo</label>
+                                        <input id="profile-email" type="email" defaultValue={user?.email}/>
+                                    </div>
+
+                                    <div className="profile-item">
+                                        <label className="label" htmlFor="profile-phone">Teléfono</label>
+                                        <input id="profile-phone" type="tel" defaultValue={user?.phone}/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="profile-section">
+                            <div className="profile-section-heading">
+                                <div>
+                                    <span className="profile-eyebrow">Servicios</span>
+                                    <h2>Gestiona tus productos</h2>
+                                </div>
+                            </div>
+
+                            <div className="profile-services">
+                                <article className="profile-services-request-card profile-services-request-card--accent">
+                                    <span className="profile-service-icon material-symbols-outlined">savings</span>
+                                    <div>
+                                        <h3>Nueva inversión</h3>
+                                        <p>Define una meta y comienza a construir tu ahorro.</p>
+                                    </div>
+                                    <button className="profile-action" onClick={() => setIsOpenModalSaving(true)}>
+                                        <span className="material-symbols-outlined">add</span>
+                                        Nueva solicitud
+                                    </button>
+                                </article>
+
+                                <article className="profile-services-request-card">
+                                    <span className="profile-service-icon material-symbols-outlined">account_balance_wallet</span>
+                                    <div>
+                                        <h3>Solicitar crédito</h3>
+                                        <p>Configura el monto y las cuotas que necesitas.</p>
+                                    </div>
+                                    <button className="profile-action" onClick={() => setIsOpen(true)}>
+                                        <span className="material-symbols-outlined">add</span>
+                                        Nueva solicitud
+                                    </button>
+                                </article>
+                            </div>
+                        </section>
                     </div>
 
-                </section>
+                    <ModalSaving isOpenModalSaving={isOpenModalSaving} onClose={() => setIsOpenModalSaving(false) } >
+                        <h2>Nueva inversion</h2>
 
-                <div className="profile-services-request-card">
-                    <p>Nueva inversion</p>
-                    <button onClick={() => setIsOpenModalSaving(true)}>+ Nueva Solicitud</button>
-                </div>
+                        <form onSubmit={handleSubmitSaving(onSubmitSaving)} className="modal-form">
+                            <div className="modal-item">
+                                <label>Meta de retorno de inversion</label>
+                                <input {...registerSaving("targetAmount", { required: true })} type="number" placeholder="Ingrese su meta" />
+                            </div>
 
-                <div className="profile-services-request-card">
-                    <p>Solicitar Crédito</p>
-                    <button onClick={() => setIsOpen(true)}>+ Nueva Solicitud</button>
-                </div>
+                            <div className="modal-item">
+                                <label>Proposito de inversion</label>
+                                <input {...registerSaving("lineName", { required: true })} type="text" placeholder="Ingrese su proposito" />
+                            </div>
 
-                <ModalSaving isOpenModalSaving={isOpenModalSaving} onClose={() => setIsOpenModalSaving(false) } >
-                    <h2>Nueva inversion</h2>
+                            <div className="button-container">
+                                <button type="submit">Enviar</button>
+                            </div>
+                        </form>
+                    </ModalSaving>
 
-                    <form onSubmit={handleSubmitSaving(onSubmitSaving)} className="modal-form">
-                        <div className="modal-item">
-                            <label>Meta de retorno de inversion</label>
-                            <input {...registerSaving("targetAmount", { required: true })} type="number" placeholder="Ingrese su meta" />
-                        </div>
+                    <Modal isOpen={isOpen} onClose={() => setIsOpen(false) }>
+                        <h2>Nueva solicitud de credito</h2>
 
-                        <div className="modal-item">
-                            <label>Proposito de inversion</label>
-                            <input {...registerSaving("lineName", { required: true })} type="text" placeholder="Ingrese su proposito" />
-                        </div>
-
-                        <div className="button-container">
-                            <button type="submit">Enviar</button>
-                        </div>
-                    </form>
-                </ModalSaving>
-
-                <Modal isOpen={isOpen} onClose={() => setIsOpen(false) }>
-                    <h2>Nueva solicitud de credito</h2>
-
-                    <form onSubmit={handleSubmitCredit(onSubmitCredit)} className="modal-form">
-                        <div className="modal-item">
-                            <label>Monto:</label>
-                            <input {...registerCredit("amount", { required: true })} type="number" placeholder="Ingrese monto"/>
-                        </div>
-                        
-                        <div className="modal-item">
-                            <label>Numero de cuotas:</label>
-                            <input {...registerCredit("totalInstallments", { required: true })} type="number" placeholder="Ingrese numero de cuotas"/>
-                        </div>
-                        
-                        <div className="button-container">
-                            <button type="submit">Enviar</button>
-                        </div>
-                    </form>
-                </Modal>
-
+                        <form onSubmit={handleSubmitCredit(onSubmitCredit)} className="modal-form">
+                            <div className="modal-item">
+                                <label>Monto:</label>
+                                <input {...registerCredit("amount", { required: true })} type="number" placeholder="Ingrese monto"/>
+                            </div>
+                            <div className="modal-item">
+                                <label>Numero de cuotas:</label>
+                                <input {...registerCredit("totalInstallments", { required: true })} type="number" placeholder="Ingrese numero de cuotas"/>
+                            </div>
+                            <div className="button-container">
+                                <button type="submit">Enviar</button>
+                            </div>
+                        </form>
+                    </Modal>
+                </main>
             </div>
             
         </div>
